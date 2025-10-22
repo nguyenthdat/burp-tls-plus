@@ -6,7 +6,7 @@ import burp.api.montoya.proxy.http.InterceptedRequest
 import burp.api.montoya.proxy.http.ProxyRequestToBeSentAction
 import burp.api.montoya.ui.menu.BasicMenuItem
 import burp.api.montoya.ui.menu.Menu
-import com.google.gson.Gson
+import uniffi.tlsplus.TlsPlusException
 import uniffi.tlsplus.stopServer
 import javax.swing.SwingUtilities
 
@@ -15,7 +15,6 @@ class Extension : BurpExtension {
     private lateinit var api: MontoyaApi
     private lateinit var settings: Settings
     private lateinit var settingsPanel: SettingsPanel
-    private var gson: Gson = Gson()
 
     override fun initialize(api: MontoyaApi?) {
         if (api == null) {
@@ -28,13 +27,10 @@ class Extension : BurpExtension {
         api.extension()?.setName(NAME)
         api.logging().logToOutput("Loaded $NAME v$VERSION")
         api.extension().registerUnloadingHandler {
-            val err =
+            try {
                 stopServer()
-
-            err?.isEmpty()?.let {
-                if (!it) {
-                    api.logging().logToError(err)
-                }
+            } catch (e: TlsPlusException) {
+                api.logging().logToError("Failed to stop TLS+ server: ${e.message}")
             }
         }
 

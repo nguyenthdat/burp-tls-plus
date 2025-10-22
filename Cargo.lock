@@ -2075,6 +2075,7 @@ dependencies = [
  "serde",
  "serde_json",
  "strum",
+ "thiserror 2.0.17",
  "tokio",
  "tokio-macros",
  "uniffi",
