@@ -112,7 +112,7 @@ class SettingsPanel(
                 if (tabs.selectedIndex == 0) applyGeneral() else applyAdvanced()
             }
         }
-        val im = getInputMap(JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT)
+        val im = getInputMap(WHEN_ANCESTOR_OF_FOCUSED_COMPONENT)
         val km = actionMap
         val key = KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, Toolkit.getDefaultToolkit().menuShortcutKeyMaskEx)
         im.put(key, "apply"); km.put("apply", applyAction)
@@ -183,7 +183,7 @@ class SettingsPanel(
             row.isOpaque = false
             row.add(useInterceptedCheck)
             row.add(helpLabel("Use fingerprint captured from last intercepted TLS handshake."))
-            row.alignmentX = Component.LEFT_ALIGNMENT
+            row.alignmentX = LEFT_ALIGNMENT
             add(row)
         })
         content.add(section("Proxy forwarding") {
@@ -225,20 +225,20 @@ class SettingsPanel(
             isOpaque = false
             border = EmptyBorder(0, 0, 12, 0)
             add(card, BorderLayout.CENTER)
-            alignmentX = Component.LEFT_ALIGNMENT
+            alignmentX = LEFT_ALIGNMENT
         }
     }
 
     private fun verticalBox(): JPanel = JPanel().apply {
         layout = BoxLayout(this, BoxLayout.Y_AXIS)
-        alignmentX = Component.LEFT_ALIGNMENT
+        alignmentX = LEFT_ALIGNMENT
         isOpaque = false
     }
 
     private fun wrapCentered(content: JComponent): JComponent {
         // Cap width so form doesn’t stretch across ultra-wide Burp window
         content.maximumSize = Dimension(760, Int.MAX_VALUE)
-        content.alignmentY = Component.TOP_ALIGNMENT
+        content.alignmentY = TOP_ALIGNMENT
         val wrapper = JPanel()
         wrapper.layout = BoxLayout(wrapper, BoxLayout.X_AXIS)
         wrapper.isOpaque = false
@@ -254,7 +254,7 @@ class SettingsPanel(
         p.isOpaque = false
         p.border = EmptyBorder(12, 0, 0, 0)
         buttons.forEach(p::add)
-        p.alignmentX = Component.LEFT_ALIGNMENT
+        p.alignmentX = LEFT_ALIGNMENT
         return p
     }
 
@@ -298,7 +298,7 @@ class SettingsPanel(
             row.add(helpL, c)
         }
         row.isOpaque = false
-        row.alignmentX = Component.LEFT_ALIGNMENT
+        row.alignmentX = LEFT_ALIGNMENT
         row.border = EmptyBorder(0, 0, 12, 0)
         this.add(row)
     }
@@ -396,7 +396,6 @@ class SettingsPanel(
         settings.fingerprint = (fingerprintCombo.selectedItem as? String) ?: settings.fingerprint
         settings.httpTimeout = timeout
         updateDirty(false)
-        JOptionPane.showMessageDialog(this, "Saved.", "Settings", JOptionPane.INFORMATION_MESSAGE)
     }
 
     private fun applyAdvanced() {
