@@ -3,10 +3,11 @@ package burp
 import burp.api.montoya.BurpExtension
 import burp.api.montoya.MontoyaApi
 import burp.api.montoya.proxy.http.InterceptedRequest
+import burp.api.montoya.proxy.http.ProxyRequestHandler
+import burp.api.montoya.proxy.http.ProxyRequestReceivedAction
 import burp.api.montoya.proxy.http.ProxyRequestToBeSentAction
 import burp.api.montoya.ui.menu.BasicMenuItem
 import burp.api.montoya.ui.menu.Menu
-import uniffi.tlsplus.TlsPlusException
 import uniffi.tlsplus.stopServer
 import javax.swing.SwingUtilities
 
@@ -27,10 +28,13 @@ class Extension : BurpExtension {
         api.extension()?.setName(NAME)
         api.logging().logToOutput("Loaded $NAME v$VERSION")
         api.extension().registerUnloadingHandler {
-            try {
+            val err =
                 stopServer()
-            } catch (e: TlsPlusException) {
-                api.logging().logToError("Failed to stop TLS+ server: ${e.message}")
+
+            err?.isEmpty()?.let {
+                if (!it) {
+                    api.logging().logToError(err)
+                }
             }
         }
 
@@ -43,17 +47,19 @@ class Extension : BurpExtension {
                 )
         )
 
-//        Thread(Runnable {
-//            val err: Unit /* TODO: class org.jetbrains.kotlin.nj2k.types.JKJavaNullPrimitiveType */? =
-//                ServerLibrary.INSTANCE.StartServer(settings.spoofProxyAddress)
-//            if (!err.isEmpty()) {
-//                api.logging().logToError(err)
-//                val isGraceful = err.contains("Server stopped") || err.contains("address already in use")
-//                if (!isGraceful) {
-//                    api.extension().unload() // fatal error; disable the extension
-//                }
-//            }
-//        }).start()
+        api.proxy().registerRequestHandler(object : ProxyRequestHandler {
+            override fun handleRequestToBeSent(interceptedRequest: InterceptedRequest?): ProxyRequestToBeSentAction? {
+                return processHttpRequest(interceptedRequest!!)
+            }
+
+            override fun handleRequestReceived(interceptedRequest: InterceptedRequest?): ProxyRequestReceivedAction? {
+                return ProxyRequestReceivedAction.continueWith(interceptedRequest)
+            }
+        })
+
+        Thread {
+            // TODO: Start the TLS Plus proxy server and handle starting error
+        }.start()
     }
 
     private fun processHttpRequest(request: InterceptedRequest): ProxyRequestToBeSentAction? {
