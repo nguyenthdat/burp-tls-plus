@@ -17,6 +17,23 @@ serde_json.workspace = true
 tokio = { workspace = true, features = ["full"] }
 tokio-macros = "2.6.0"
 uniffi = { workspace = true, features = ["bindgen", "tokio"] }
-wreq = { workspace = true, features = ["apple-network-device-binding", "cookies-multiple", "cookies-preserve-order", "full", "hickory-dns", "http2-tracing", "internal_proxy_sys_no_cache", "multipart", "native-roots", "websocket"] }
+wreq = { workspace = true, features = [
+    "apple-network-device-binding",
+    "cookies-multiple",
+    "cookies-preserve-order",
+    "full",
+    "hickory-dns",
+    "http2-tracing",
+    "internal_proxy_sys_no_cache",
+    "multipart",
+    "native-roots",
+    "websocket",
+] }
 wreq-util = { workspace = true, features = ["emulation-serde", "full"] }
 strum.workspace = true
+openssl = { version = "0.10", features = ["vendored"] }
+directories = "6"
+once_cell = "1"
+anyhow = "1"
+serde = { version = "1.0.228", features = ["derive"] }
+http = "1.3.1"

@@ -1,12 +1,8 @@
 uniffi::setup_scaffolding!();
 
-use wreq_util::Emulation;
-use strum::VariantArray;
-
-#[uniffi::export]
-pub fn get_fingerprints()-> Vec<String> {
-    Emulation::VARIANTS.iter().map(|e| serde_json::to_string(e).unwrap()).collect()
-}
+pub mod certificate;
+pub mod fingerprints;
+pub mod transport;
 
 #[uniffi::export]
 pub fn stop_server() -> Option<String> {

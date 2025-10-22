@@ -4,13 +4,17 @@ import burp.api.montoya.BurpExtension
 import burp.api.montoya.MontoyaApi
 import burp.api.montoya.proxy.http.InterceptedRequest
 import burp.api.montoya.proxy.http.ProxyRequestToBeSentAction
+import burp.api.montoya.ui.menu.BasicMenuItem
+import burp.api.montoya.ui.menu.Menu
 import com.google.gson.Gson
 import uniffi.tlsplus.stopServer
+import javax.swing.SwingUtilities
 
 @Suppress("unused")
 class Extension : BurpExtension {
     private lateinit var api: MontoyaApi
     private lateinit var settings: Settings
+    private lateinit var settingsPanel: SettingsPanel
     private var gson: Gson = Gson()
 
     override fun initialize(api: MontoyaApi?) {
@@ -19,6 +23,8 @@ class Extension : BurpExtension {
         }
         this.api = api
         this.settings = Settings(api)
+        val ui = api.userInterface()
+        this.settingsPanel = SettingsPanel(settings, ui)
         api.extension()?.setName(NAME)
         api.logging().logToOutput("Loaded $NAME v$VERSION")
         api.extension().registerUnloadingHandler {
@@ -32,7 +38,14 @@ class Extension : BurpExtension {
             }
         }
 
-        api.userInterface().registerSettingsPanel (SettingsPanel(settings))
+        ui.registerSettingsPanel(settingsPanel)
+        ui.menuBar().registerMenu(
+            Menu.menu(NAME)
+                .withMenuItems(
+                    BasicMenuItem.basicMenuItem("Open Settings…")
+                        .withAction { openSettingsWindow() }
+                )
+        )
 
 //        Thread(Runnable {
 //            val err: Unit /* TODO: class org.jetbrains.kotlin.nj2k.types.JKJavaNullPrimitiveType */? =
@@ -75,6 +88,20 @@ class Extension : BurpExtension {
         } catch (e: Exception) {
             api.logging().logToError("Http request error: $e")
             return null
+        }
+    }
+
+    private fun openSettingsWindow() {
+        SwingUtilities.invokeLater {
+            api.userInterface().openSettingsWindow()
+            settingsPanel.uiComponent().let { component ->
+                val settingsWindow = api.userInterface().swingUtils().windowForComponent(component)
+                settingsWindow?.let {
+                    it.isVisible = true
+                    it.toFront()
+                    it.requestFocus()
+                }
+            }
         }
     }
 
