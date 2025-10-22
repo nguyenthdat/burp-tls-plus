@@ -554,25 +554,25 @@ class SettingsPanel(
         )
 
         private val DARK_PALETTE = Palette(
-            background = Color(0x0E141F),
-            heroGradientStart = Color(0x101A2C),
-            heroGradientEnd = Color(0x1665B5),
-            heroBadgeForeground = Color(0xD6E3FF),
-            heroBadgeBackground = Color(0x1F2C45),
-            heroTitle = Color(0xF5FAFF),
-            heroSubtitle = Color(0xC9DAFF),
-            heroHelper = Color(0x96A8CE),
-            sectionHeader = Color(0xD4E0FF),
-            cardBackground = Color(0x161F2E),
-            cardBorder = Color(0x2A3A55),
-            formLabel = Color(0xC2D0EE),
-            helpText = Color(0x7C8BB0),
-            primaryButtonBackground = Color(0x1F7FE5),
-            primaryButtonForeground = Color(0xF5FAFF),
-            primaryButtonBorder = Color(0x165CAB),
-            secondaryButtonBackground = Color(0x1F2A3C),
-            secondaryButtonForeground = Color(0xD6E2FF),
-            secondaryButtonBorder = Color(0x2F3D54)
+            background = Color(0x323334),
+            heroGradientStart = Color(0x2B2C31),
+            heroGradientEnd = Color(0x3B3C42),
+            heroBadgeForeground = Color(0xF2F2F3),
+            heroBadgeBackground = Color(0x3C3D44),
+            heroTitle = Color(0xFFFFFF),
+            heroSubtitle = Color(0xD8D9DC),
+            heroHelper = Color(0xA8AAB2),
+            sectionHeader = Color(0xF0F0F5),
+            cardBackground = Color(0x28292F),
+            cardBorder = Color(0x3D3F46),
+            formLabel = Color(0xD2D4DB),
+            helpText = Color(0x8C8F99),
+            primaryButtonBackground = Color(0xFF6F3D),
+            primaryButtonForeground = Color(0x1E1F23),
+            primaryButtonBorder = Color(0x44464E),
+            secondaryButtonBackground = Color(0x32343B),
+            secondaryButtonForeground = Color(0xE4E5EA),
+            secondaryButtonBorder = Color(0x44464E)
         )
     }
 }
