@@ -14,8 +14,3 @@ pub fn stop_server() -> Option<String> {
     // wreq_util::stop_server();
     None
 }
-
-#[uniffi::export]
-pub fn start_server(addr: &str)-> Option<String>{
-    None
-}

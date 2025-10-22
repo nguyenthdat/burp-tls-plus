@@ -645,6 +645,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Short
     external fun uniffi_tlsplus_checksum_func_parse_transport_config(
     ): Short
+    external fun uniffi_tlsplus_checksum_func_stop_server(
+    ): Short
     external fun uniffi_tlsplus_checksum_method_interceptproxy_latest_client_hello(
     ): Short
     external fun uniffi_tlsplus_checksum_method_interceptproxy_stop(
@@ -698,6 +700,8 @@ internal object UniffiLib {
     external fun uniffi_tlsplus_fn_func_get_fingerprints(uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_tlsplus_fn_func_parse_transport_config(`json`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_tlsplus_fn_func_stop_server(uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun ffi_tlsplus_rustbuffer_alloc(`size`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
@@ -822,6 +826,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_tlsplus_checksum_func_parse_transport_config() != 37146.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_tlsplus_checksum_func_stop_server() != 43123.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_tlsplus_checksum_method_interceptproxy_latest_client_hello() != 27853.toShort()) {
@@ -2244,6 +2251,16 @@ public object FfiConverterSequenceTypeHeader: FfiConverterRustBuffer<List<Header
     UniffiLib.uniffi_tlsplus_fn_func_parse_transport_config(
     
         FfiConverterString.lower(`json`),_status)
+}
+    )
+    }
+    
+ fun `stopServer`(): kotlin.String? {
+            return FfiConverterOptionalString.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_tlsplus_fn_func_stop_server(
+    
+        _status)
 }
     )
     }
