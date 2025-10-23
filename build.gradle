@@ -48,18 +48,31 @@ dependencies {
 }
 
 // Build the Rust native library in release mode
+def cargoHome = project.hasProperty('cargoHome') ? project.property('cargoHome') : System.getenv('CARGO_HOME')
+if (cargoHome == null || cargoHome.trim().isEmpty()) {
+    cargoHome = new File(System.getProperty('user.home'), '.cargo').absolutePath
+}
+def cargoBinDir = new File(cargoHome as File, 'bin').absolutePath
+def enrichedPath = [cargoBinDir, System.getenv('PATH')].findAll { it && !it.trim().isEmpty() }.join(File.pathSeparator)
+
 tasks.register('cargoBuildRelease', Exec) {
     workingDir rustProjectDir
-    commandLine 'cargo', 'build', '--release'
+    executable 'cargo'
+    args 'build', '--release'
+    environment('PATH', enrichedPath)
+    environment('CARGO_HOME', cargoHome)
 }
 
 tasks.register('generateUniFFI', Exec) {
     dependsOn 'cargoBuildRelease'
     workingDir rustProjectDir
     doFirst {
-        commandLine 'cargo', 'run', '-p', 'uniffi-bindgen', '--',
+        executable = 'cargo'
+        args 'run', '-p', 'uniffi-bindgen', '--',
                     'generate', '--library', libPath.absolutePath,
                     '--language', 'kotlin', '--out-dir', 'src/main/kotlin/', '--no-format'
+        environment('PATH', enrichedPath)
+        environment('CARGO_HOME', cargoHome)
     }
 }
 

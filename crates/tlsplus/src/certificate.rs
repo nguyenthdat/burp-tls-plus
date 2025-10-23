@@ -1,6 +1,7 @@
 use anyhow::{Context, Result};
 use directories::BaseDirs;
 use once_cell::sync::Lazy;
+use std::sync::Once;
 use openssl::{
     asn1::Asn1Integer,
     asn1::Asn1Time,
@@ -26,6 +27,8 @@ use std::{
 
 pub const CA_FILE: &str = "ca.der";
 pub const CA_KEY_FILE: &str = "caKey.der";
+
+static OPENSSL_INIT: Once = Once::new();
 
 pub static CURRENT_SERIAL: Lazy<AtomicI64> = Lazy::new(|| {
     let now = SystemTime::now()
@@ -63,6 +66,11 @@ pub fn asn1_time_from_systemtime(t: SystemTime) -> Result<Asn1Time> {
 /// Create or load a self-signed CA certificate and its RSA private key.
 /// Returns (X509 cert, PKey private key).
 pub fn new_certificate_authority() -> Result<(X509, PKey<Private>)> {
+    OPENSSL_INIT.call_once(|| {
+        // Ensure OpenSSL global state is initialised exactly once across threads.
+        let _ = openssl::init();
+    });
+
     let cert_path = config_path(CA_FILE);
     let key_path = config_path(CA_KEY_FILE);
 
