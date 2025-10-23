@@ -645,6 +645,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Short
     external fun uniffi_tlsplus_checksum_func_parse_transport_config(
     ): Short
+    external fun uniffi_tlsplus_checksum_func_start_server(
+    ): Short
     external fun uniffi_tlsplus_checksum_func_stop_server(
     ): Short
     external fun uniffi_tlsplus_checksum_method_interceptproxy_latest_client_hello(
@@ -701,8 +703,10 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_tlsplus_fn_func_parse_transport_config(`json`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_tlsplus_fn_func_stop_server(uniffi_out_err: UniffiRustCallStatus, 
-    ): RustBuffer.ByValue
+    external fun uniffi_tlsplus_fn_func_start_server(`addr`: RustBuffer.ByValue,
+    ): Long
+    external fun uniffi_tlsplus_fn_func_stop_server(
+    ): Long
     external fun ffi_tlsplus_rustbuffer_alloc(`size`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun ffi_tlsplus_rustbuffer_from_bytes(`bytes`: ForeignBytes.ByValue,uniffi_out_err: UniffiRustCallStatus, 
@@ -828,7 +832,10 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if (lib.uniffi_tlsplus_checksum_func_parse_transport_config() != 37146.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if (lib.uniffi_tlsplus_checksum_func_stop_server() != 43123.toShort()) {
+    if (lib.uniffi_tlsplus_checksum_func_start_server() != 41826.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_tlsplus_checksum_func_stop_server() != 46918.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_tlsplus_checksum_method_interceptproxy_latest_client_hello() != 27853.toShort()) {
@@ -2255,15 +2262,37 @@ public object FfiConverterSequenceTypeHeader: FfiConverterRustBuffer<List<Header
     )
     }
     
- fun `stopServer`(): kotlin.String? {
-            return FfiConverterOptionalString.lift(
-    uniffiRustCall() { _status ->
-    UniffiLib.uniffi_tlsplus_fn_func_stop_server(
-    
-        _status)
-}
+
+    @Throws(TlsPlusException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+     suspend fun `startServer`(`addr`: kotlin.String) {
+        return uniffiRustCallAsync(
+        UniffiLib.uniffi_tlsplus_fn_func_start_server(FfiConverterString.lower(`addr`),),
+        { future, callback, continuation -> UniffiLib.ffi_tlsplus_rust_future_poll_void(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_tlsplus_rust_future_complete_void(future, continuation) },
+        { future -> UniffiLib.ffi_tlsplus_rust_future_free_void(future) },
+        // lift function
+        { Unit },
+        
+        // Error FFI converter
+        TlsPlusException.ErrorHandler,
     )
     }
-    
+
+    @Throws(TlsPlusException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+     suspend fun `stopServer`() {
+        return uniffiRustCallAsync(
+        UniffiLib.uniffi_tlsplus_fn_func_stop_server(),
+        { future, callback, continuation -> UniffiLib.ffi_tlsplus_rust_future_poll_void(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_tlsplus_rust_future_complete_void(future, continuation) },
+        { future -> UniffiLib.ffi_tlsplus_rust_future_free_void(future) },
+        // lift function
+        { Unit },
+        
+        // Error FFI converter
+        TlsPlusException.ErrorHandler,
+    )
+    }
 
 

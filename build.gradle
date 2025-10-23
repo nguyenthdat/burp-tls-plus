@@ -3,7 +3,6 @@ plugins {
     id("org.jetbrains.kotlin.jvm") version "2.2.20"
 }
 
-
 group = 'io.bitbytelab'
 version = '0.1.0'
 

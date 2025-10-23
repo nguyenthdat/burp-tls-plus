@@ -136,7 +136,7 @@ impl InterceptProxy {
     }
 }
 
-#[uniffi::export]
+#[uniffi::export(async_runtime = "tokio")]
 impl InterceptProxy {
     #[uniffi::constructor]
     pub async fn start(intercept_addr: String, burp_addr: String) -> TlsResult<Arc<Self>> {

@@ -134,7 +134,7 @@ pub struct TransportClient {
     config: TransportConfig,
 }
 
-#[uniffi::export]
+#[uniffi::export(async_runtime = "tokio")]
 impl TransportClient {
     #[uniffi::constructor]
     pub fn new(config: TransportConfig) -> TlsResult<Arc<Self>> {

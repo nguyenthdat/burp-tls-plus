@@ -4,13 +4,9 @@ pub mod certificate;
 pub mod error;
 pub mod fingerprints;
 pub mod intercept;
+pub mod server;
 pub mod transport;
 
 pub use error::TlsPlusError;
 pub use intercept::InterceptProxy;
-
-#[uniffi::export]
-pub fn stop_server() -> Option<String> {
-    // wreq_util::stop_server();
-    None
-}
+pub use server::{start_server, stop_server};
